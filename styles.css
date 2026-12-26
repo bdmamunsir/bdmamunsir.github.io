@@ -1,141 +1,194 @@
-* { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
-
-::-webkit-scrollbar{
-
-  width: 8px;
-  
+* {
+  box-sizing: border-box;
 }
 
-::-webkit-scrollbar-button{
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background-color: #FFEBCD;
+  max-width: 100%;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+}
 
+/* স্ক্রলবার ডিজাইন */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-button {
   display: none;
 }
-::-webkit-scrollbar-thumb{
-
+::-webkit-scrollbar-thumb {
   background-color: grey;
   border-radius: 8px;
 }
-::-webkit-scrollbar-track{
+::-webkit-scrollbar-track {
   background-color: #ede7e7;
 }
 
- body {
-    scrollbar-width: thin;
-    scroll-color: red;}
-
-    nav{
-      position: fixed;
-      width: 100%;
-      height: 53px;
-
-    }
-    ul {
-      list-style: none;
-      margin:0px;
-      padding: 0;
-      background: #cf6969; 
-    }
-    ul li {
-      position: relative;
-      display: inline-block;
-    }
-    ul li a {
-      display: block;
-      padding: 10px 20px;
-      color: #fff;
-      text-decoration: none;
-
-
-    }
-    ul li a:hover {
-      background: greenyellow;
-    }
-
-    ul li ul {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      background: brown;
-      min-width: 257px;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(-20px);
-      transition: all 0.6s ease;
-     
-    }
-    ul li ul li {
-      display: block;
-    }
-    ul li ul li a {
-      padding: 8px;
-    }
-    ul li:hover > ul {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
-    }
-
-
-    ul li ul li ul {
-      top: 0;
-      left: 100%;
-      background: #cf6969;
-     min-width: 227px;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateX(-20px);
-      transition: all 0.6s ease;
-    }
-    ul li ul li:hover > ul {
-      opacity: 1;
-      visibility: visible;
-      transform: translateX(0);
-    }
-
-
-
-body{ background-color: #FFEBCD;}
-
-     h2{
-      
-    
-    margin-top: -50px;
-    margin-left: 1180px;
-        color: brown;
-    }
-
-
-    
-  h3{
-    
-  margin-top: -70px;
+/* নেভিগেশন মেনু (ডেস্কটপ ও মোবাইল) */
+nav {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
 }
 
-time{
-    margin-left: 1120px;
-    margin-top: 260px;
-    font-size: 15px;
-    background-color: black;
-    color: white;
-    height: 20px;
-    width: 190px;
-    border-radius: 5px;
-    font-family: Arial Black;
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #cf6969;
+  display: flex;
+  flex-wrap: wrap;
+}
+
+ul li {
+  position: relative;
+}
+
+ul li a {
+  display: block;
+  padding: 12px 18px;
+  color: #fff;
+  text-decoration: none;
+}
+
+ul li a:hover {
+  background: greenyellow;
+  color: black;
+}
+
+/* প্রথম লেভেল ড্রপডাউন */
+ul li ul {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: brown;
+  min-width: 230px;
+  display: block;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.4s ease;
+  z-index: 1001;
+}
+
+ul li ul li {
+  display: block;
+  width: 100%;
+}
+
+ul li ul li a {
+  padding: 10px 15px;
+}
+
+ul li:hover > ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* দ্বিতীয় লেভেল ড্রপডাউন */
+ul li ul li ul {
+  top: 0;
+  left: 100%;
+  background: #cf6969;
+  min-width: 210px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-10px);
+  transition: all 0.4s ease;
+}
+
+ul li ul li:hover > ul {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+
+/* হেডিং ও টেক্সট */
+h2 {
+  margin: 15px;
+  color: brown;
+  text-align: right;
+}
+
+h3 {
+  margin: 15px;
+}
+
+time {
+  display: inline-block;
+  margin: 10px 15px;
+  padding: 4px 10px;
+  font-size: 14px;
+  background-color: black;
+  color: white;
+  border-radius: 5px;
+  font-family: Arial, sans-serif;
+  text-align: center;
+}
+
+a:hover {
+  color: red;
+  cursor: pointer;
+}
+
+marquee {
+  width: 100%;
+  background-color: #333;
+  font-size: 14px;
+  color: white;
+  padding: 5px 0;
+  display: block;
+}
+
+/* মোবাইল ও ছোট স্ক্রিনের জন্য বিশেষ সমন্বয় */
+@media (max-width: 768px) {
+  ul {
+    flex-direction: column;
+  }
+
+  ul li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  /* মোবাইলে ড্রপডাউন মেনু নিচে নিচে খুলবে, ডানে কেটে যাবে না */
+  ul li ul,
+  ul li ul li ul {
+    position: static;
+    width: 100%;
+    min-width: 100%;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    display: none;
+    padding-left: 15px;
+  }
+
+  ul li:hover > ul,
+  ul li:focus-within > ul {
+    display: block;
+  }
+
+  h2 {
     text-align: center;
+    font-size: 20px;
+    margin: 10px;
+  }
 
-    }
+  h3 {
+    text-align: center;
+    font-size: 18px;
+    margin: 10px;
+  }
 
-
-     a:hover{
-     
-      color: red;
-      cursor: pointer;
-        }
- 
- marquee{
-    margin-top: 0px;
-    position: fixed;
-        font-size: 14px;
-        color: white;
-        }
+  time {
+    display: block;
+    width: fit-content;
+    margin: 10px auto;
+  }
+}
