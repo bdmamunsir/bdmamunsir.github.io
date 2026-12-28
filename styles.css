@@ -133,8 +133,9 @@ time{
         }
  
  marquee{
-    margin-top: 0px;
+    margin-top: 32px;
     position: fixed;
         font-size: 14px;
-        color: Yellow;
+        color: white;
+        background-color: black;
         }
