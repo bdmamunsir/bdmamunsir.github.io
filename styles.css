@@ -247,9 +247,14 @@ a:hover {
     gap: 2px;
   }
 
+  
   nav > ul > li {
     display: inline-block;
+    margin-left: 0 !important;
   }
+
+
+
 
   nav ul li a {
     padding: 7px 10px !important;
@@ -266,6 +271,9 @@ a:hover {
     width: 100%;
     min-width: 200px;
   }
+
+
+
 
   nav ul li:hover > ul,
   nav ul li ul li:hover > ul {
