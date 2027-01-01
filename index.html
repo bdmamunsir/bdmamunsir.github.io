@@ -45,59 +45,6 @@
     ]
   }
   </script>
-  <style>
-  * {
-    box-sizing: border-box;
-  }
-
-  body {
-    margin: 0;
-    padding: 0px;
-    font-family: sans-serif;
-    max-width: 100%;
-    overflow-x: hidden;
-  }
-
-  p {
-    margin: 15px 0;
-    font-size: 22px;
-    line-height: 1.6;
-  }
-
-  button {
-    width: 100%;
-    max-width: 100%;
-    padding: 12px 15px;
-    background: #ede7e7;
-    
-    border: none;
-    font-size: 18px;
-    cursor: pointer;
-    display: block;
-    margin: 0px 0;
-  }
-
-  img, video, iframe {
-    max-width: 100%;
-    height: auto;
-  }
-
-
-  @media (max-width: 768px) {
-    body {
-      padding: 10px;
-    }
-
-    p {
-      font-size: 18px;
-    }
-
-    button {
-      font-size: 16px;
-      padding: 10px;
-    }
-  }
-</style>
 
 </head>
 
@@ -105,7 +52,7 @@
 <nav class="navbar" aria-label="Primary">
   <ul>
      
-  <img src="IMG_20250618_200637.png"  style=" margin-left: 6px;  border-radius: 28px; background-color: transparent ; width: 28px; height: 28px;" >
+  <img src="IMG_20250618_200637.jpg"  style=" margin-left: 6px;  border-radius: 28px; background-color: transparent ; width: 28px; height: 28px;" >
  <a class="brand" href="index.html" style="font-size: 20px; font: sans-serif; font-family: impact; text-decoration: none; color: white; ">Md. Mamun</a>
   
 
@@ -121,7 +68,7 @@
         <li>
           <a href="#">গ্রাফিক্স ডিজাইন প্রশিক্ষণ</a>
           <ul>
-            <li><a href="adobe-fhotoshop.html">Adobe Fhotoshop</a></li>
+            <li><a href="adobe-fhotoshop.html">Adobe photoshop</a></li>
             <li><a href="adobe-illustrator.html">Adobe Illustrator</a></li>
             
           </ul>
@@ -262,13 +209,16 @@
     const now = new Date();
     const el = document.getElementById("dateTime");
     if (el) {
-      el.textContent = now.toLocaleString();
+      const dateStr = now.toLocaleDateString('en-GB');
+      const timeStr = now.toLocaleTimeString('en-US');
+      el.textContent = `${dateStr}, ${timeStr}`;
       el.setAttribute("datetime", now.toISOString());
     }
   }
   setInterval(updateDateTime, 1000);
   updateDateTime();
 </script>
+
 
 
 
